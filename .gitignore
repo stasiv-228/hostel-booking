@@ -1,0 +1,3 @@
+# Files that the program creates while it runs
+hostel.db
+__pycache__/

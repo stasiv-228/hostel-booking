@@ -1,0 +1,27 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor Guest
+actor Receptionist
+
+rectangle "HostelBooking" {
+  usecase "Find Free Bed" as UC1
+  usecase "Book Bed" as UC2
+  usecase "Cancel Reservation" as UC3
+  usecase "Check In Guest" as UC4
+  usecase "Check Out Guest" as UC5
+  usecase "Publish Room" as UC6
+}
+
+actor "Payment\nProvider" as Pay <<system>>
+
+Guest -- UC1
+Guest -- UC2
+Guest -- UC3
+Receptionist -- UC4
+Receptionist -- UC5
+Receptionist -- UC6
+UC2 -- Pay
+UC3 -- Pay
+@enduml
